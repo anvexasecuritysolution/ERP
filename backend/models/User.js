@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs';
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema(
   {
@@ -26,27 +26,33 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ['admin', 'user'],
-      default: 'user',
+      enum: ["admin", "user", "superadmin"],
+      default: "superadmin",
+    },
+    
+    organizationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Organization",
+      default: null,
     },
   },
   {
     timestamps: true,
-  }
-)
+  },
+);
 
 // Hash password before saving
-userSchema.pre('save', async function () {
-  if (!this.isModified('password')) return
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
 
-  this.password = await bcrypt.hash(this.password, 12)
-})
+  this.password = await bcrypt.hash(this.password, 12);
+});
 
 // Compare entered password with hashed password
 userSchema.methods.comparePassword = async function (enteredPassword) {
-  return bcrypt.compare(enteredPassword, this.password)
-}
+  return bcrypt.compare(enteredPassword, this.password);
+};
 
-const User = mongoose.model('User', userSchema)
+const User = mongoose.model("User", userSchema);
 
-export default User
+export default User;

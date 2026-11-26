@@ -6,6 +6,7 @@ import cors from 'cors';
 import connectDB from './config/db.js';
 import authRoutes from'./routes/authRoutes.js';
 import adminRoutes from "./routes/adminRoutes.js";
+import organizationRoutes from "./routes/organizationRoutes.js";
 
 const app = express()
 
@@ -16,6 +17,7 @@ app.use(cors({
 app.use(express.json())
 app.use('/api/auth', authRoutes)
 app.use("/api/admin", adminRoutes);
+app.use("/api/organizations", organizationRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Anvexa API is running' })
