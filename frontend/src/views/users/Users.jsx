@@ -22,6 +22,20 @@ import {
 } from "../../services/api.js";
 
 const Users = () => {
+  const storedUser =
+    localStorage.getItem("user") ||
+    sessionStorage.getItem("user");
+
+  let currentUser = null;
+
+  try {
+    currentUser = storedUser ? JSON.parse(storedUser) : null;
+  } catch {
+    currentUser = null;
+  }
+
+  const isSuperadmin = currentUser?.role === "superadmin";
+
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -123,7 +137,9 @@ const Users = () => {
                   <CTableHeaderCell>Name</CTableHeaderCell>
                   <CTableHeaderCell>Email</CTableHeaderCell>
                   <CTableHeaderCell>Role</CTableHeaderCell>
-                  <CTableHeaderCell>Change Role</CTableHeaderCell>
+                  {isSuperadmin && (
+                    <CTableHeaderCell>Change Role</CTableHeaderCell>
+                  )}
                 </CTableRow>
               </CTableHead>
 
@@ -150,24 +166,26 @@ const Users = () => {
                       </CBadge>
                     </CTableDataCell>
 
-                    <CTableDataCell>
-                      <CFormSelect
-                        size="sm"
-                        value={user.role}
-                        onChange={(event) =>
-                          handleRoleChange(
-                            user._id,
-                            event.target.value
-                          )
-                        }
-                        disabled={
-                          user.role === "superadmin"
-                        }
-                      >
-                        <option value="user">User</option>
-                        <option value="admin">Admin</option>
-                      </CFormSelect>
-                    </CTableDataCell>
+                    {isSuperadmin && (
+                      <CTableDataCell>
+                        <CFormSelect
+                          size="sm"
+                          value={user.role}
+                          onChange={(event) =>
+                            handleRoleChange(
+                              user._id,
+                              event.target.value
+                            )
+                          }
+                          disabled={
+                            user.role === "superadmin"
+                          }
+                        >
+                          <option value="user">User</option>
+                          <option value="admin">Admin</option>
+                        </CFormSelect>
+                      </CTableDataCell>
+                    )}
                   </CTableRow>
                 ))}
               </CTableBody>

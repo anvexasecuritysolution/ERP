@@ -91,13 +91,10 @@ const AppSidebar = ({ sidebarVisible, setSidebarVisible }) => {
         {isAdmin && renderLink("/dashboard", "Dashboard", cilApplications)}
 
         {isSuperadmin && (
-          <>
-            {renderLink("/organizations", "Organizations", cilShieldAlt)}
-            {renderLink("/users", "User Management", cilPeople)}
-          </>
+          renderLink("/organizations", "Organizations", cilShieldAlt)
         )}
 
-        {user?.role === "admin" && (
+        {isAdmin && (
           renderLink("/users", "User Management", cilPeople)
         )}
 

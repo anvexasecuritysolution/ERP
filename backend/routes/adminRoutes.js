@@ -2,7 +2,6 @@ import express from "express";
 import mongoose from "mongoose";
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
 import User from "../models/User.js";
-import bcrypt from "bcryptjs";
 import Organization from "../models/Organization.js";
 
 const router = express.Router();
@@ -194,14 +193,12 @@ router.post("/users", protect, authorizeRoles("admin"), async (req, res) => {
       });
     }
 
-    // Hash password
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     // Create user inside admin's organization
+    // User model automatically hashes the password via pre-save hook
     const newUser = await User.create({
       name,
       email: email.toLowerCase().trim(),
-      password: hashedPassword,
+      password,
       role: "user",
       organizationId: organization._id,
     });

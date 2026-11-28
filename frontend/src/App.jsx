@@ -95,16 +95,16 @@ function App() {
             {/* Admin and Superadmin */}
             <Route path="/dashboard" element={<Dashboard />} />
 
+            <Route element={<RoleRoute allowedRoles={["admin", "superadmin"]} />}>
+              <Route path="/users" element={<Users />} />
+            </Route>
+
             {/* Superadmin Only */}
             <Route element={<RoleRoute allowedRoles={["superadmin"]} />}>
-
-              <Route path="/users" element={<Users />} />
-
               <Route
                 path="/organizations"
                 element={<Organizations />}
               />
-
             </Route>
 
           </Route>
